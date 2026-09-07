@@ -1,0 +1,1 @@
+Digital audio is a sequence of samples taken at a fixed sample rate, such as 16 kHz or 44.1 kHz. A WAV file stores raw PCM samples with a header describing channels, sample width and rate. The duration equals the number of frames divided by the sample rate. Loudness can be summarised with the RMS of the samples, and the dominant frequency with a Fourier transform.

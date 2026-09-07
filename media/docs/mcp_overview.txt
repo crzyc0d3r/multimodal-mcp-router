@@ -1,0 +1,1 @@
+The Model Context Protocol (MCP) is an open protocol that lets applications expose tools, resources and prompts to language-model clients over stdio or HTTP. A server declares tools with JSON schemas; a client lists them and calls them by name. Claude Desktop, IDE assistants and agent frameworks such as CrewAI can act as MCP clients.

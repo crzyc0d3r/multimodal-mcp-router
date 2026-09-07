@@ -1,0 +1,1 @@
+Pixeltable is multimodal data infrastructure for AI applications. Tables have native image, video, audio and document column types. Computed columns run models such as captioning, object detection or embeddings incrementally as rows arrive, and views can iterate over video frames or document chunks. Embedding indexes make similarity search a table operation.
