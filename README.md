@@ -1,12 +1,8 @@
-# multimodal-mcp-router
+# Multimodal routing with MCP
 
-An [MCP](https://modelcontextprotocol.io/) server that exposes **multimodal
-tools** (text search, image metadata and captions, audio analysis, video frame
-sampling) over a local media store, plus a [CrewAI](https://github.com/crewAIInc/crewAI)
-multi-agent client in which a **Router** agent identifies the modality of the
-user's request, hands it to the matching **Specialist** agent (which gathers
-context through the MCP tools), and a **Responder** agent writes the final
-answer.
+Route a question about local text, images, audio or video to a specialist with the corresponding [MCP](https://modelcontextprotocol.io/) tools. The [CrewAI](https://github.com/crewAIInc/crewAI) client separates routing, evidence collection and response writing.
+
+[Run the project](#run-it) · [Code map](#code-map)
 
 Why this shape: one MCP server can serve many clients (Claude Desktop, IDE
 assistants, agent frameworks) with the same tools, and routing by modality
@@ -23,30 +19,7 @@ answers - no API key needed.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[User query] --> R{"Router agent<br/>text / image / audio / video<br/>fallback: keyword + extension heuristics"}
-    R -->|text| TS[Text Specialist]
-    R -->|image| IS[Image Specialist]
-    R -->|audio| AS[Audio Specialist]
-    R -->|video| VS[Video Specialist]
-    TS & IS & AS & VS --> RESP["Responder agent<br/>writes the final answer"]
-    RESP --> A[Answer]
-
-    subgraph MCP["MCP server (FastMCP, stdio or streamable-http)"]
-        T1["search_text<br/>TF-IDF"]
-        T2["image_info<br/>image_caption"]
-        T3[audio_info]
-        T4[video_frames]
-        T5[list_media]
-    end
-    TS <--> T1
-    IS <--> T2
-    AS <--> T3
-    VS <--> T4
-    TS & IS & AS & VS <--> T5
-    MCP --> STORE[("Media store<br/>FilesystemStore over media/<br/>or PixeltableStore")]
-```
+![Multimodal routing with MCP · Architecture and data flow](docs/architecture.svg)
 
 The specialists talk to the server through CrewAI's native MCP support
 (`Agent(mcps=[MCPServerStdio(...)])`, CrewAI 1.x): CrewAI launches the stdio
